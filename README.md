@@ -1,6 +1,6 @@
 # SIA JPM
 
-API akuntansi dengan penyimpanan MySQL/MariaDB di database `jawa_pratama`.
+API akuntansi dengan penyimpanan MySQL di database `jawa_pratama`.
 Kode dipisah berdasarkan tanggung jawab supaya alur tiap bagian mudah dipelajari.
 Transaksi InnoDB menjaga penomoran, posting jurnal, pembayaran invoice, tutup buku,
 dan upload CSV tetap konsisten saat ada request bersamaan.
