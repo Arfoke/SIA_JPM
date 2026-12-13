@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+sia_jpm.sqlite3
+sia_jpm.sqlite3-shm
+sia_jpm.sqlite3-wal
+
+# Local secrets and connection settings
+.env
+.env.*
+!.env.example
+
+# Database exports and local database files
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.dump
+*.bak
+
+# Uploaded customer/bank data and local logs
+*.csv
+uploads/
+data/
+backups/
+logs/
+
+# Local Python environments
+.venv/
+venv/

@@ -1,0 +1,243 @@
+/* Variabel warna dan bayangan agar tema aplikasi mudah disesuaikan dari satu tempat. */
+:root {
+  color-scheme: light;
+  --navy: #172b4d;
+  --navy-soft: #223b63;
+  --blue: #2563eb;
+  --blue-soft: #eaf1ff;
+  --ink: #1d2b3f;
+  --muted: #748197;
+  --line: #e5eaf1;
+  --canvas: #f5f7fb;
+  --white: #fff;
+  --green: #14804a;
+  --green-soft: #e8f7ef;
+  --red: #c43d4d;
+  --red-soft: #fff0f1;
+  --shadow: 0 8px 26px rgba(32, 54, 87, .055);
+}
+
+/* Terapkan ukuran kotak yang konsisten pada seluruh elemen. */
+* { box-sizing: border-box; }
+
+/* Gaya dasar teks dan latar halaman. */
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 14px/1.5 "Segoe UI", Arial, sans-serif;
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+/* Kerangka halaman, navigasi samping, logo, dan identitas aplikasi. */
+.app-shell { min-height: 100vh; }
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 3;
+  display: flex;
+  width: 238px;
+  flex-direction: column;
+  padding: 25px 16px 18px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 7px 42px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  background: #d7e5ff;
+  color: var(--navy);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.brand strong { display: block; font-size: 16px; letter-spacing: .08em; }
+.brand small { display: block; margin-top: 2px; color: #b6c4d9; font-size: 11px; }
+.nav-caption { padding: 0 12px 10px; color: #93a6c1; font-size: 10px; font-weight: 700; letter-spacing: .13em; }
+.main-nav { display: grid; gap: 5px; }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #d5deeb;
+  text-align: left;
+  transition: background .15s, color .15s;
+}
+
+.nav-item:hover { background: rgba(255,255,255,.08); color: #fff; }
+.nav-item.active { background: #31517f; color: #fff; font-weight: 650; }
+.nav-icon { display: inline-grid; width: 20px; place-items: center; color: #bbcee8; font-size: 18px; }
+.sidebar-note { display: flex; align-items: center; gap: 10px; margin: auto 8px 4px; padding: 14px 10px; border-top: 1px solid rgba(255,255,255,.13); }
+.sidebar-note strong, .sidebar-note small { display: block; }
+.sidebar-note strong { font-size: 12px; }
+.sidebar-note small { margin-top: 2px; color: #a9bad1; font-size: 10px; }
+.status-dot { width: 8px; height: 8px; border-radius: 100%; background: #42d392; box-shadow: 0 0 0 4px rgba(66,211,146,.12); }
+
+/* Area konten, judul halaman, pemilih periode, input, dan tombol. */
+.main-content { max-width: 1580px; min-height: 100vh; margin-left: 238px; padding: 30px 38px 18px; }
+.topbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 27px; }
+.eyebrow { color: #8290a4; font-size: 10px; font-weight: 700; letter-spacing: .13em; }
+h1 { margin: 4px 0 2px; color: #15243a; font-size: 28px; letter-spacing: -.035em; }
+.topbar p, .panel-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+.topbar-actions { display: flex; align-items: flex-end; gap: 10px; }
+.period-control { min-width: 155px; }
+
+label { display: grid; gap: 6px; color: #526178; font-size: 11px; font-weight: 650; }
+input, select {
+  width: 100%;
+  min-height: 39px;
+  padding: 8px 10px;
+  border: 1px solid #dce3ed;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 400;
+}
+input:focus, select:focus { border-color: #7da3f6; box-shadow: 0 0 0 3px rgba(37,99,235,.10); }
+input::placeholder { color: #a4afbe; }
+
+.button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 7px; padding: 0 15px; border: 1px solid transparent; border-radius: 7px; font-weight: 650; transition: .15s; }
+.button:disabled { cursor: wait; opacity: .65; }
+.button-primary { background: var(--blue); color: #fff; }
+.button-primary:hover { background: #1d4ed8; }
+.button-secondary { border-color: #dce3ed; background: #fff; color: #42526b; }
+.button-secondary:hover, .button-light:hover { background: #eef3fb; }
+.button-light { border-color: #e2e8f0; background: #fff; color: #40516a; }
+.button-danger { background: var(--red); color: #fff; }
+.button-danger:hover { background: #a92d3d; }
+.button-small { min-height: 31px; padding: 0 10px; font-size: 11px; }
+.icon-button { min-width: 32px; min-height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #9aa5b5; font-size: 19px; }
+.icon-button:hover { background: var(--red-soft); color: var(--red); }
+
+/* Notifikasi sementara dan aturan layar menu yang aktif/nonaktif. */
+.toast { margin: -10px 0 19px; padding: 11px 14px; border: 1px solid #badfc8; border-radius: 8px; background: var(--green-soft); color: #17653d; }
+.toast.error { border-color: #f1c7cb; background: var(--red-soft); color: #9f2837; }
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* Kartu ringkasan, panel, tabel, serta indikator rekonsiliasi. */
+.summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 17px; }
+.summary-card { min-height: 112px; padding: 17px 18px; border: 1px solid var(--line); border-radius: 11px; background: var(--white); box-shadow: var(--shadow); }
+.summary-card .card-label { color: var(--muted); font-size: 11px; font-weight: 600; }
+.summary-card .card-value { margin-top: 8px; color: #1b2c45; font-size: 23px; font-weight: 750; letter-spacing: -.03em; }
+.summary-card .card-note { margin-top: 2px; color: #94a0b0; font-size: 10px; }
+.summary-card.accent-blue { border-top: 3px solid #5586f2; }
+.summary-card.accent-green { border-top: 3px solid #46b47c; }
+.summary-card.accent-orange { border-top: 3px solid #eba946; }
+.summary-card.accent-purple { border-top: 3px solid #9272dc; }
+
+.content-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, .8fr); gap: 16px; }
+.dashboard-grid { grid-template-columns: minmax(0, 1.55fr) minmax(275px, .8fr); }
+.panel { min-width: 0; margin-bottom: 16px; padding: 19px 20px; border: 1px solid var(--line); border-radius: 11px; background: var(--white); box-shadow: var(--shadow); }
+.panel-wide { grid-column: span 1; }
+.panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 15px; }
+.panel-heading h2, .upload-panel h2 { margin: 0 0 3px; color: #1d2b3f; font-size: 16px; letter-spacing: -.015em; }
+.period-badge { padding: 5px 9px; border-radius: 20px; background: var(--blue-soft); color: #2a5bb8; font-size: 10px; font-weight: 700; }
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+thead th { padding: 9px 10px; border-bottom: 1px solid var(--line); color: #8390a3; font-size: 10px; font-weight: 700; text-align: left; white-space: nowrap; }
+tbody td, tfoot th { padding: 10px; border-bottom: 1px solid #eef1f5; color: #40516a; vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #fafbfd; }
+th.numeric, td.numeric { text-align: right; white-space: nowrap; }
+td.code-cell { color: #60718b; font-variant-numeric: tabular-nums; }
+.empty-row { padding: 22px 10px !important; color: #9aa5b5 !important; text-align: center; }
+tfoot th { border-top: 1px solid var(--line); border-bottom: 0; color: #40516a; font-size: 11px; }
+.reconciliation-status { display: flex; min-height: 68px; align-items: center; justify-content: center; border-radius: 8px; background: var(--green-soft); color: var(--green); font-size: 14px; font-weight: 700; }
+.reconciliation-status.mismatch { background: var(--red-soft); color: var(--red); }
+.reconciliation-detail { margin-top: 10px; color: #87652a; font-size: 11px; }
+
+/* Form transaksi, rincian dinamis, status invoice, dan tombol aksi. */
+.form-panel form { max-width: 960px; }
+.form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.form-grid .span-2 { grid-column: span 2; }
+.line-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 9px; }
+.line-header h3 { margin: 0; color: #44546b; font-size: 12px; }
+.entry-table select, .entry-table input { min-width: 130px; }
+.entry-table input { text-align: right; }
+.dynamic-lines { display: grid; gap: 9px; }
+.dynamic-row { display: grid; grid-template-columns: 1.2fr 1fr 40px; align-items: end; gap: 10px; padding: 11px; border: 1px solid #e8edf4; border-radius: 8px; background: #fbfcfe; }
+.dynamic-row.vendor-row { grid-template-columns: 1.3fr 1fr 40px; }
+.dynamic-row .icon-button { align-self: end; margin-bottom: 3px; }
+.form-actions { display: flex; justify-content: flex-end; margin-top: 18px; }
+.form-hint, .optional { color: #8995a6; font-size: 11px; font-weight: 400; }
+.form-hint { margin: -6px 0 0; }
+.status-pill { display: inline-block; padding: 4px 8px; border-radius: 20px; background: #f0f3f8; color: #66748a; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.status-pill.status-lunas { background: var(--green-soft); color: var(--green); }
+.status-pill.status-batal { background: var(--red-soft); color: var(--red); }
+.status-pill.status-bayar-sebagian { background: #fff6e6; color: #9a6b10; }
+
+/* Tampilan khusus area upload file CSV bank. */
+.upload-panel { max-width: 720px; margin: 36px auto; padding: 32px; text-align: center; }
+.upload-mark { display: grid; width: 48px; height: 48px; margin: 0 auto 13px; place-items: center; border-radius: 14px; background: var(--blue-soft); color: var(--blue); font-size: 25px; font-weight: 700; }
+.upload-panel > p { max-width: 480px; margin: 0 auto 23px; color: var(--muted); font-size: 12px; }
+.upload-panel form { display: grid; justify-items: center; gap: 12px; }
+.file-picker { display: flex; min-height: 43px; align-items: center; padding: 0 15px; border: 1px dashed #aab9cf; border-radius: 8px; background: #f9fbff; color: #36567f; cursor: pointer; }
+.file-picker input { display: none; }
+.file-name { color: #8491a4; font-size: 11px; }
+.csv-example { display: grid; gap: 5px; margin-top: 26px; padding: 13px; border-radius: 8px; background: #f6f8fb; color: #526178; font-size: 11px; }
+.csv-example code { color: #283c5a; }
+.csv-example small { color: #8a96a7; }
+
+/* Tata letak panel tutup periode/pembatalan dan footer aplikasi. */
+.action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.action-grid .panel { margin-bottom: 0; }
+.action-grid form { display: grid; gap: 13px; }
+.page-footer { padding: 15px 0 4px; color: #99a4b3; font-size: 10px; text-align: center; }
+.page-footer span { padding: 0 5px; }
+
+/* Pada layar sedang, perkecil sidebar dan susun dashboard menjadi satu kolom. */
+@media (max-width: 1100px) {
+  .sidebar { width: 205px; }
+  .main-content { margin-left: 205px; padding-right: 24px; padding-left: 24px; }
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+/* Pada ponsel, pindahkan navigasi ke atas dan susun formulir menjadi satu kolom. */
+@media (max-width: 720px) {
+  .sidebar { position: static; width: auto; padding: 12px 13px; }
+  .brand { margin: 0 4px 12px; }
+  .nav-caption, .sidebar-note { display: none; }
+  .main-nav { display: flex; overflow-x: auto; gap: 5px; }
+  .nav-item { width: auto; min-width: max-content; min-height: 37px; padding: 0 10px; font-size: 11px; }
+  .nav-icon { display: none; }
+  .main-content { margin-left: 0; padding: 20px 14px 14px; }
+  .topbar { align-items: flex-start; flex-direction: column; margin-bottom: 18px; }
+  h1 { font-size: 24px; }
+  .topbar-actions { width: 100%; }
+  .period-control { flex: 1; }
+  .summary-grid { gap: 9px; }
+  .summary-card { min-height: 100px; padding: 13px; }
+  .summary-card .card-value { font-size: 19px; }
+  .panel { padding: 15px 13px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid .span-2 { grid-column: auto; }
+  .action-grid { grid-template-columns: 1fr; }
+  .dynamic-row, .dynamic-row.vendor-row { grid-template-columns: 1fr 1fr 35px; }
+}

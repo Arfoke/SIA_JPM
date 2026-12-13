@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <!-- Pengaturan dasar halaman, judul tab, stylesheet, dan JavaScript frontend. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b4d">
+  <title>SIA JPM | Akuntansi</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar berisi identitas aplikasi, menu fitur, dan status koneksi. -->
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="SIA JPM, beranda">
+        <span class="brand-mark">J</span>
+        <span><strong>JPM</strong><small>Sistem Akuntansi</small></span>
+      </a>
+      <div class="nav-caption">MENU UTAMA</div>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span>Ringkasan</button>
+        <button class="nav-item" data-view="jurnal"><span class="nav-icon">≡</span>Jurnal</button>
+        <button class="nav-item" data-view="invoice"><span class="nav-icon">▤</span>Invoice</button>
+        <button class="nav-item" data-view="penerimaan"><span class="nav-icon">↙</span>Penerimaan</button>
+        <button class="nav-item" data-view="vendor"><span class="nav-icon">⇄</span>Biaya vendor</button>
+        <button class="nav-item" data-view="mutasi"><span class="nav-icon">↑</span>Upload mutasi</button>
+        <button class="nav-item" data-view="laporan"><span class="nav-icon">▥</span>Laporan & periode</button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        <span><strong>API aktif</strong><small>Database JPM terhubung</small></span>
+      </div>
+    </aside>
+
+    <!-- Area utama berisi judul halaman, pemilih periode, notifikasi, dan seluruh layar fitur. -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">JAWA POS LOGISTIC</div>
+          <h1 id="page-title">Ringkasan</h1>
+          <p id="page-description">Pantau aktivitas akuntansi dan saldo periode.</p>
+        </div>
+        <div class="topbar-actions">
+          <label class="period-control">Periode laporan
+            <input id="period" type="month">
+          </label>
+          <button class="button button-secondary" id="refresh-button" type="button">Muat ulang</button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- Dashboard: kartu ringkasan, neraca saldo, rekonsiliasi, dan jurnal terbaru. -->
+      <section class="screen active" id="view-dashboard">
+        <div class="summary-grid" id="summary-cards"></div>
+        <div class="content-grid dashboard-grid">
+          <article class="panel panel-wide">
+            <div class="panel-heading">
+              <div><h2>Neraca saldo</h2><p>Saldo bersih dan mutasi akun pada periode terpilih.</p></div>
+              <span class="period-badge" id="balance-period"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Kode</th><th>Nama akun</th><th class="numeric">Debit</th><th class="numeric">Kredit</th></tr></thead>
+                <tbody id="dashboard-balance"></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Rekonsiliasi</h2><p>Ringkasan dibandingkan dengan detail jurnal.</p></div></div>
+            <div id="reconciliation-status" class="reconciliation-status">Memuat...</div>
+            <div id="reconciliation-details"></div>
+          </article>
+          <article class="panel panel-wide">
+            <div class="panel-heading"><div><h2>Jurnal terbaru</h2><p>Jurnal pada bulan terpilih.</p></div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Nomor</th><th>Tanggal</th><th>Keterangan</th><th class="numeric">Jumlah</th></tr></thead>
+                <tbody id="dashboard-journals"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Jurnal: formulir pencatatan manual dan daftar jurnal pada periode terpilih. -->
+      <section class="screen" id="view-jurnal">
+        <article class="panel form-panel">
+          <div class="panel-heading"><div><h2>Catat jurnal manual</h2><p>Isi debit dan kredit yang seimbang. Jurnal tersimpan tidak dapat diedit.</p></div></div>
+          <form id="journal-form">
+            <div class="form-grid">
+              <label>Tanggal<input name="tanggal" type="date" required></label>
+              <label class="span-2">Keterangan<input name="keterangan" maxlength="255" required placeholder="Contoh: Setoran modal"></label>
+            </div>
+            <div class="line-header"><h3>Baris jurnal</h3><button class="button button-light button-small" type="button" id="add-journal-line">Tambah baris</button></div>
+            <div class="table-wrap">
+              <table class="entry-table">
+                <thead><tr><th>Akun</th><th class="numeric">Debit (Rp)</th><th class="numeric">Kredit (Rp)</th><th></th></tr></thead>
+                <tbody id="journal-lines"></tbody>
+                <tfoot><tr><th>Total</th><th class="numeric" id="journal-debit-total">Rp0</th><th class="numeric" id="journal-credit-total">Rp0</th><th></th></tr></tfoot>
+              </table>
+            </div>
+            <div class="form-actions"><button class="button button-primary" type="submit">Simpan jurnal</button></div>
+          </form>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><div><h2>Jurnal periode ini</h2><p>Nomor jurnal mengikuti periode tanggal pencatatan.</p></div></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>Nomor</th><th>Tanggal</th><th>Keterangan</th><th class="numeric">Total debit</th></tr></thead><tbody id="journal-list"></tbody></table>
+          </div>
+        </article>
+      </section>
+
+      <!-- Invoice: formulir pembuatan tagihan serta tabel status dan sisa pembayaran. -->
+      <section class="screen" id="view-invoice">
+        <article class="panel form-panel">
+          <div class="panel-heading"><div><h2>Buat invoice</h2><p>Baris JASA dikreditkan ke pendapatan; TALANGAN ke piutang talangan.</p></div></div>
+          <form id="invoice-form">
+            <div class="form-grid">
+              <label>Customer<input name="customer" required placeholder="Nama customer"></label>
+              <label>Tanggal invoice<input name="tanggal" type="date" required></label>
+              <label>Jatuh tempo<input name="jatuh_tempo" type="date" required></label>
+            </div>
+            <div class="line-header"><h3>Rincian invoice</h3><button class="button button-light button-small" type="button" id="add-invoice-line">Tambah baris</button></div>
+            <div id="invoice-lines" class="dynamic-lines"></div>
+            <div class="form-actions"><button class="button button-primary" type="submit">Buat invoice</button></div>
+          </form>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><div><h2>Daftar invoice</h2><p>Status dihitung dari nilai invoice dan alokasi pembayaran aktif.</p></div></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>Nomor</th><th>Customer</th><th>Jatuh tempo</th><th class="numeric">Total</th><th class="numeric">Sisa</th><th>Status</th></tr></thead><tbody id="invoice-list"></tbody></table>
+          </div>
+        </article>
+      </section>
+
+      <!-- Penerimaan: catat pembayaran customer atau reklasifikasi uang belum dikenal. -->
+      <section class="screen" id="view-penerimaan">
+        <article class="panel form-panel">
+          <div class="panel-heading"><div><h2>Catat uang masuk</h2><p>Isi nomor invoice atau nama customer. Jika customer dipilih, sistem memakai invoice jatuh tempo terawal.</p></div></div>
+          <form id="receipt-form">
+            <div class="form-grid">
+              <label>Tanggal penerimaan<input name="tanggal" type="date" required></label>
+              <label>Jumlah (Rp)<input name="jumlah" type="number" min="1" step="1" required></label>
+              <label>Nomor invoice <span class="optional">(opsional)</span><input name="nomor_invoice" placeholder="INV/2026/0001"></label>
+              <label>Customer <span class="optional">(opsional)</span><input name="customer" placeholder="Nama customer"></label>
+            </div>
+            <p class="form-hint">Wajib mengisi nomor invoice atau customer. Pembayaran invoice yang melebihi sisanya ditolak; pembayaran tanpa alokasi masuk ke uang muka.</p>
+            <div class="form-actions"><button class="button button-primary" type="submit">Catat penerimaan</button></div>
+          </form>
+        </article>
+        <article class="panel form-panel">
+          <div class="panel-heading"><div><h2>Reklasifikasi uang belum dikenal</h2><p>Pindahkan saldo dari akun 2105 ke invoice customer atau ke uang muka.</p></div></div>
+          <form id="reclass-form">
+            <div class="form-grid">
+              <label>Nomor penerimaan<input name="nomor_penerimaan" required placeholder="RCV/2026/0001"></label>
+              <label>Tanggal jurnal reklasifikasi<input name="tanggal" type="date" required></label>
+              <label>Customer<input name="customer" required placeholder="Nama customer"></label>
+              <label>Nomor invoice <span class="optional">(opsional)</span><input name="nomor_invoice" placeholder="INV/2026/0001"></label>
+            </div>
+            <p class="form-hint">Jika nomor invoice kosong, sistem memilih invoice customer yang belum lunas dengan jatuh tempo terawal.</p>
+            <div class="form-actions"><button class="button button-primary" type="submit">Reklasifikasi</button></div>
+          </form>
+        </article>
+      </section>
+
+      <!-- Biaya vendor: catat tagihan dan pembagiannya menurut bobot Delivery Order. -->
+      <section class="screen" id="view-vendor">
+        <article class="panel form-panel">
+          <div class="panel-heading"><div><h2>Catat biaya vendor</h2><p>Biaya dibagi menurut bobot DO; sisa pembulatan rupiah diberikan ke DO pertama.</p></div></div>
+          <form id="vendor-form">
+            <div class="form-grid">
+              <label>Vendor<input name="vendor" required placeholder="Nama perusahaan kapal"></label>
+              <label>Tanggal tagihan<input name="tanggal" type="date" required></label>
+              <label>Total tagihan (Rp)<input name="jumlah" type="number" min="1" step="1" required></label>
+            </div>
+            <div class="line-header"><h3>Alokasi DO</h3><button class="button button-light button-small" type="button" id="add-do-line">Tambah DO</button></div>
+            <div id="vendor-lines" class="dynamic-lines"></div>
+            <div class="form-actions"><button class="button button-primary" type="submit">Catat biaya vendor</button></div>
+          </form>
+        </article>
+      </section>
+
+      <!-- Upload mutasi: pilih CSV bank untuk mengimpor penerimaan yang bertipe CR. -->
+      <section class="screen" id="view-mutasi">
+        <article class="panel form-panel upload-panel">
+          <div class="upload-mark">↑</div>
+          <h2>Upload mutasi bank</h2>
+          <p>Unggah CSV BCA. Hanya baris CR diproses; DB dilewati. Upload file identik aman diulang.</p>
+          <form id="upload-form">
+            <label class="file-picker">Pilih file CSV<input name="file" type="file" accept=".csv,text/csv" required></label>
+            <div class="file-name" id="selected-file">Belum ada file dipilih</div>
+            <button class="button button-primary" type="submit">Proses mutasi</button>
+          </form>
+          <div class="csv-example"><strong>Kolom yang dibaca</strong><code>Tanggal, Keterangan, Jumlah, Tipe</code><small>Format tanggal DD/MM/YYYY · tipe CR atau DB</small></div>
+        </article>
+      </section>
+
+      <!-- Laporan dan pengendalian periode: laporan saldo, tutup buku, serta pembatalan dokumen. -->
+      <section class="screen" id="view-laporan">
+        <article class="panel">
+          <div class="panel-heading"><div><h2>Laporan saldo akun</h2><p>Saldo bersih dan mutasi bruto per akun.</p></div></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>Kode</th><th>Nama akun</th><th class="numeric">Saldo debit</th><th class="numeric">Saldo kredit</th><th class="numeric">Mutasi debit</th><th class="numeric">Mutasi kredit</th></tr></thead><tbody id="report-balance"></tbody></table>
+          </div>
+        </article>
+        <div class="content-grid action-grid">
+          <article class="panel form-panel">
+            <div class="panel-heading"><div><h2>Tutup periode</h2><p>Jurnal baru pada bulan yang sudah ditutup akan ditolak.</p></div></div>
+            <form id="close-form">
+              <label>Bulan<input name="periode" type="month" required></label>
+              <div class="form-actions"><button class="button button-primary" type="submit">Tutup buku</button></div>
+            </form>
+          </article>
+          <article class="panel form-panel">
+            <div class="panel-heading"><div><h2>Batalkan dokumen</h2><p>Pembatalan membuat jurnal pembalik; jurnal asal tetap tersimpan.</p></div></div>
+            <form id="void-form">
+              <label>Nomor dokumen<input name="nomor" required placeholder="INV/2026/0001 atau JV/2026-12/0001"></label>
+              <label>Tanggal jurnal pembalik<input name="tanggal" type="date" required></label>
+              <div class="form-actions"><button class="button button-danger" type="submit">Buat pembatalan</button></div>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <footer class="page-footer">SIA JPM <span>•</span> Sistem Informasi Akuntansi</footer>
+    </main>
+  </div>
+</body>
+</html>
