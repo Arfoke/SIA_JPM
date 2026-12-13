@@ -1,14 +1,34 @@
 import os
+import ssl
 import tempfile
 import threading
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
+from unittest.mock import patch
 
 from sia_jpm import APIError, Ledger, SIAApplication
+from sia_jpm.config import MySQLConfig
+from sia_jpm.database import Database
 
 
 # Kumpulan tes untuk proses akuntansi dan halaman web.
+class MySQLConfigTests(unittest.TestCase):
+    def test_mysql_ssl_environment_flag_is_read(self):
+        with patch.dict(os.environ, {"MYSQL_SSL": "true"}):
+            config = MySQLConfig()
+
+        self.assertTrue(config.ssl)
+
+    def test_mysql_ssl_uses_default_tls_context(self):
+        config = MySQLConfig()
+        config.ssl = True
+        with patch("sia_jpm.database.pymysql.connect") as connect:
+            Database("mysql", mysql_config=config).connect()
+
+        self.assertIsInstance(connect.call_args.kwargs["ssl"], ssl.SSLContext)
+
+
 class LedgerTests(unittest.TestCase):
     # Buat database sementara baru untuk setiap tes.
     def setUp(self):

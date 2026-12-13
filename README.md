@@ -52,8 +52,9 @@ koneksi. Jangan memakai `localhost` atau database asli `jawa_pratama`.
    koneksi jarak jauh dari Vercel.
 3. Tambahkan variabel lingkungan di pengaturan proyek Vercel:
    `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, dan
-   `MYSQL_DATABASE`. Isi dari detail koneksi database demo; jangan simpan
-   password di GitHub atau di file kode.
+   `MYSQL_DATABASE`. Untuk TiDB Cloud, tambahkan juga `MYSQL_SSL=true`.
+   Isi semua nilai dari detail koneksi database demo; jangan simpan password
+   di GitHub atau di file kode.
 4. Deploy atau redeploy proyek. Saat aplikasi pertama kali memakai database,
    aplikasi membuat tabel dan akun dasar secara otomatis.
 5. Buka alamat Vercel dan uji dengan data fiktif.

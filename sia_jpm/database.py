@@ -1,4 +1,5 @@
 import sqlite3
+import ssl
 
 from .config import MySQLConfig
 
@@ -85,6 +86,7 @@ class Database:
                 "Driver MySQL belum tersedia. Jalankan: pip install -r requirements.txt"
             )
         config = self.mysql_config
+        tls_context = ssl.create_default_context() if config.ssl else None
         # Jika memakai MySQL, sambungkan dan atur hasil agar bisa dibaca memakai nama kolom.
         raw = pymysql.connect(
             host=config.host,
@@ -92,6 +94,7 @@ class Database:
             user=config.user,
             password=config.password,
             database=config.database,
+            ssl=tls_context,
             charset="utf8mb4",
             cursorclass=DictCursor,
             autocommit=False,
