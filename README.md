@@ -36,29 +36,33 @@ Jalankan pengujian:
 python -m unittest discover -s tests -v
 ```
 
-## Menyiapkan demo online di Railway
+## Menyiapkan demo online di Vercel
 
-Gunakan database MySQL demo yang dibuat terpisah di Railway. Jangan memakai
-database lokal `jawa_pratama` atau mengunggah ekspor database asli. Saat aplikasi
-pertama kali tersambung, aplikasi membuat tabel dan akun dasar di database demo;
-transaksi contoh dapat dibuat dari halaman aplikasi.
+Vercel menjalankan aplikasi Python ini sebagai fungsi WSGI melalui `app.py`.
+File `vercel.json` memastikan halaman, CSS, dan JavaScript di folder `web/`
+ikut tersedia untuk aplikasi.
 
-1. Unggah kode proyek ke repository GitHub. Periksa `git status` dan pastikan
-   tidak ada `.env`, file `.sql`, `.csv`, atau salinan database yang akan diunggah.
-2. Di Railway, buat satu layanan aplikasi dan satu layanan MySQL baru untuk demo.
-3. Hubungkan variabel layanan aplikasi ke variabel MySQL demo:
+Vercel hanya menjalankan aplikasi; database MySQL harus berada di layanan
+database yang bisa menerima koneksi dari Vercel. phpMyAdmin adalah alat untuk
+mengelola database, bukan server database yang bisa dipakai sebagai alamat
+koneksi. Jangan memakai `localhost` atau database asli `jawa_pratama`.
+
+1. Impor repository GitHub proyek ini ke Vercel.
+2. Buat database MySQL demo terpisah pada penyedia database yang mendukung
+   koneksi jarak jauh dari Vercel.
+3. Tambahkan variabel lingkungan di pengaturan proyek Vercel:
    `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, dan
-   `MYSQL_DATABASE`. Masukkan password melalui Variables di Railway, bukan ke
-   GitHub atau file kode.
-4. Deploy aplikasi dari repository. `Procfile` menjalankan Waitress dan memakai
-   port yang diberikan Railway.
-5. Buka URL Railway untuk memastikan aplikasi dapat dipakai. Database demo
-   terpisah dari database lokal.
+   `MYSQL_DATABASE`. Isi dari detail koneksi database demo; jangan simpan
+   password di GitHub atau di file kode.
+4. Deploy atau redeploy proyek. Saat aplikasi pertama kali memakai database,
+   aplikasi membuat tabel dan akun dasar secara otomatis.
+5. Buka alamat Vercel dan uji dengan data fiktif.
 
 **Penting:** sesuai pilihan demo terbuka, siapa pun yang menemukan URL dapat
 membuka aplikasi dan mengubah data demo. Jangan masukkan data customer atau
 rahasia ke demo. Jika ingin membatasi akses hanya untuk manajer, aktifkan login
-atau perlindungan akses sebelum membagikan URL.
+atau perlindungan akses sebelum membagikan URL. Pengaturan `MYSQL_*` di Vercel
+harus menggunakan database demo, bukan database produksi.
 
 ## Bentuk request
 
@@ -102,6 +106,8 @@ Jika proses berhenti sebelum commit, transaksi dibatalkan dan file dapat diulang
 - `sia_jpm/documents.py`: pembatalan melalui jurnal pembalik.
 - `sia_jpm/reports.py`: tutup periode, neraca saldo, dan rekonsiliasi.
 - `sia_jpm/api.py`: pemetaan endpoint HTTP ke operasi ledger.
+- `app.py`: titik masuk WSGI yang dipakai Vercel.
+- `vercel.json`: pengaturan Vercel agar file frontend ikut tersedia.
 - `web/index.html`, `web/styles.css`, `web/app.js`: halaman dashboard, tampilan, dan interaksi browser.
 - `run_server.py`: titik masuk untuk menjalankan server.
 
